@@ -56,6 +56,38 @@ public final class InvalidParserTokenCountExceptionTest implements ThrowableTest
         );
     }
 
+    // throwIfIfLessThan...............................................................................................
+
+    @Test
+    public void testThrowIfIfLessThanWhenSame() {
+        InvalidParserTokenCountException.throwIfLessThan(
+            12,
+            12
+        );
+    }
+
+    @Test
+    public void testThrowIfIfLessThanWhenMore() {
+        InvalidParserTokenCountException.throwIfLessThan(
+            13,
+            12
+        );
+    }
+
+    @Test
+    public void testThrowIfLessThanWhenLessThan() {
+        this.getMessageAndCheck(
+            assertThrows(
+                InvalidParserTokenCountException.class,
+                () -> InvalidParserTokenCountException.throwIfLessThan(
+                    12,
+                    34
+                )
+            ),
+            "Invalid tokens count 12 < 34"
+        );
+    }
+    
     // class............................................................................................................
 
     @Override
