@@ -1781,6 +1781,16 @@ public final class ParserTokenTest implements ClassTesting<ParserToken>, TreePri
 
     }
 
+    // invalidParserTokenCountMessage...................................................................................
+
+    @Test
+    public void testInvalidParserTokenCountMessage() {
+        this.checkEquals(
+            "Invalid token count 34 expected 12",
+            ParserToken.invalidTokenCountMessage(12, 34)
+        );
+    }
+
     // ClassTesting.....................................................................................................
 
     @Override
