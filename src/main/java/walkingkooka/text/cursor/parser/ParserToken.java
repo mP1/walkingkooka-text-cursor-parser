@@ -365,6 +365,14 @@ public interface ParserToken extends CanBeEmpty,
         }
     }
 
+    /**
+     * Returns a message to help report an invalid {@link ParserToken} count.
+     */
+    static String invalidTokenCountMessage(final int expected,
+                                           final int actual) {
+        return "Invalid token count " + actual + " expected " + expected;
+    }
+
     // CanBeEmpty........................................................................................................
 
     @Override
