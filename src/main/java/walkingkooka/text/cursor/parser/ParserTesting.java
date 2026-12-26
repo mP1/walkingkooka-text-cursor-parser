@@ -20,8 +20,6 @@ package walkingkooka.text.cursor.parser;
 import walkingkooka.datetime.DateTimeContext;
 import walkingkooka.datetime.DateTimeContexts;
 import walkingkooka.datetime.DateTimeSymbols;
-import walkingkooka.math.DecimalNumberContext;
-import walkingkooka.math.DecimalNumberContexts;
 import walkingkooka.math.MathTesting;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.TextPrinting;
@@ -30,7 +28,6 @@ import walkingkooka.text.cursor.TextCursorSavePoint;
 import walkingkooka.text.cursor.TextCursors;
 import walkingkooka.text.printer.TreePrintableTesting;
 
-import java.math.MathContext;
 import java.text.DateFormatSymbols;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -253,10 +250,6 @@ public interface ParserTesting extends TreePrintableTesting,
             20,
             LocalDateTime::now
         );
-    }
-
-    default DecimalNumberContext decimalNumberContext() {
-        return DecimalNumberContexts.american(MathContext.DECIMAL32);
     }
 
     // isOptional.......................................................................................................

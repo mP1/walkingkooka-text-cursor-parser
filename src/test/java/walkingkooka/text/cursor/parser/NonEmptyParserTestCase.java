@@ -17,8 +17,10 @@
 package walkingkooka.text.cursor.parser;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.math.DecimalNumberContextTesting;
 
-public abstract class NonEmptyParserTestCase<P extends NonEmptyParser<ParserContext>, T extends ParserToken> extends ParserTestCase<P> {
+public abstract class NonEmptyParserTestCase<P extends NonEmptyParser<ParserContext>, T extends ParserToken> extends ParserTestCase<P>
+    implements DecimalNumberContextTesting {
 
     NonEmptyParserTestCase() {
         super();

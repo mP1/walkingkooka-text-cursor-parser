@@ -468,7 +468,7 @@ public final class DecimalParserTest extends NonEmptyParserTestCase<DecimalParse
             InvalidCharacterExceptionFactory.POSITION,
             VALUE_SEPARATOR,
             DateTimeContexts.fake(),
-            this.decimalNumberContext()
+            DECIMAL_NUMBER_CONTEXT
         );
     }
 

@@ -834,7 +834,7 @@ public final class DoubleParserTest extends NonEmptyParserTestCase<DoubleParser<
             InvalidCharacterExceptionFactory.POSITION,
             VALUE_SEPARATOR,
             this.dateTimeContext(),
-            this.decimalNumberContext()
+            DECIMAL_NUMBER_CONTEXT
         );
     }
 
