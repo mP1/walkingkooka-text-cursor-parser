@@ -478,7 +478,7 @@ public class RepeatingParserTest extends NonEmptyParserTestCase<RepeatingParser<
             RepeatingParser.with(
                 MIN_COUNT,
                 MAX_COUNT,
-                new FakeParser() {
+                new FakeParser<>() {
                     @Override
                     public int minCount() {
                         return 1;
