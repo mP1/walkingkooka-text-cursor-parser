@@ -21,8 +21,8 @@ public class InvalidParserTokenCountException extends IllegalArgumentException {
 
     private static final long serialVersionUID = 0;
 
-    public static void throwIfInvalid(final int expected,
-                                      final int count) {
+    public static void throwIfDifferent(final int expected,
+                                        final int count) {
         if (expected != count) {
             throw new InvalidParserTokenCountException(
                 expected,

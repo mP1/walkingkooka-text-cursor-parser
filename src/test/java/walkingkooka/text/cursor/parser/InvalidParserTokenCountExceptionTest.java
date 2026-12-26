@@ -34,21 +34,21 @@ public final class InvalidParserTokenCountExceptionTest implements ThrowableTest
         );
     }
 
-    // throwIfInvalid...................................................................................................
+    // throwIfIfDifferent...............................................................................................
 
     @Test
-    public void testThrowIfInvalidWhenSame() {
-        InvalidParserTokenCountException.throwIfInvalid(
+    public void testThrowIfIfDifferentWhenSame() {
+        InvalidParserTokenCountException.throwIfDifferent(
             12,
             12
         );
     }
 
     @Test
-    public void testThrowIfInvalidWhenDifferent() {
+    public void testThrowIfDifferentWhenDifferent() {
         assertThrows(
             InvalidParserTokenCountException.class,
-            () -> InvalidParserTokenCountException.throwIfInvalid(
+            () -> InvalidParserTokenCountException.throwIfDifferent(
                 12,
                 34
             )
