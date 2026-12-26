@@ -1831,6 +1831,61 @@ public final class ParserTokenTest implements PublicClassTesting<ParserToken>,
         );
     }
 
+    // filterWithoutNoiseAndGreaterThanEqualCount.......................................................................
+
+    @Test
+    public void testFilterWithoutNoiseAndGreaterThanEqualCountWhenSame() {
+        ParserToken.filterWithoutNoiseAndGreaterThanEqualCount(
+            Lists.of(
+                ParserTokens.bigDecimal(
+                    BigDecimal.ZERO,
+                    "0"
+                ),
+                ParserTokens.string(
+                    "Hello",
+                    "Hello"
+                )
+            ),
+            2
+        );
+    }
+
+    @Test
+    public void testFilterWithoutNoiseAndGreaterThanEqualCountWhenMore() {
+        ParserToken.filterWithoutNoiseAndGreaterThanEqualCount(
+            Lists.of(
+                ParserTokens.bigDecimal(
+                    BigDecimal.ZERO,
+                    "0"
+                ),
+                ParserTokens.string(
+                    "Hello",
+                    "Hello"
+                )
+            ),
+            1
+        );
+    }
+
+    @Test
+    public void testFilterWithoutNoiseAndGreaterThanEqualCountWhenLessThanCount() {
+        this.getMessageAndCheck(
+            assertThrows(
+                InvalidParserTokenCountException.class,
+                () -> ParserToken.filterWithoutNoiseAndGreaterThanEqualCount(
+                    Lists.of(
+                        ParserTokens.bigDecimal(
+                            BigDecimal.ZERO,
+                            "0"
+                        )
+                    ),
+                    2
+                )
+            ),
+            "Invalid tokens count 1 < 2"
+        );
+    }
+
     // Class............................................................................................................
 
     @Override
