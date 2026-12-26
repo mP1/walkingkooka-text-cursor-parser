@@ -17,9 +17,6 @@
 
 package walkingkooka.text.cursor.parser;
 
-import walkingkooka.datetime.DateTimeContext;
-import walkingkooka.datetime.DateTimeContexts;
-import walkingkooka.datetime.DateTimeSymbols;
 import walkingkooka.math.MathTesting;
 import walkingkooka.text.CharSequences;
 import walkingkooka.text.TextPrinting;
@@ -28,10 +25,7 @@ import walkingkooka.text.cursor.TextCursorSavePoint;
 import walkingkooka.text.cursor.TextCursors;
 import walkingkooka.text.printer.TreePrintableTesting;
 
-import java.text.DateFormatSymbols;
-import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
@@ -236,20 +230,6 @@ public interface ParserTesting extends TreePrintableTesting,
             () -> "parser " + parser + " returned null result"
         );
         return result;
-    }
-
-    default DateTimeContext dateTimeContext() {
-        final Locale locale = Locale.ENGLISH;
-
-        return DateTimeContexts.basic(
-            DateTimeSymbols.fromDateFormatSymbols(
-                new DateFormatSymbols(locale)
-            ),
-            locale,
-            1900,
-            20,
-            LocalDateTime::now
-        );
     }
 
     // isOptional.......................................................................................................
