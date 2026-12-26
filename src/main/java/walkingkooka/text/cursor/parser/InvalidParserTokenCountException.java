@@ -34,6 +34,17 @@ public class InvalidParserTokenCountException extends IllegalArgumentException {
         }
     }
 
+    public static void throwIfLessThan(final int count,
+                                       final int expected) {
+        if (count < expected) {
+            throw new InvalidParserTokenCountException(
+                expected,
+                count,
+                CompareResult.LT
+            );
+        }
+    }
+
     InvalidParserTokenCountException(final int expected,
                                      final int count,
                                      final CompareResult compareResult) {
@@ -51,6 +62,9 @@ public class InvalidParserTokenCountException extends IllegalArgumentException {
         switch (this.compareResult) {
             case EQ:
                 compareResult = "expected";
+                break;
+            case LT:
+                compareResult = "<";
                 break;
             default:
                 throw new IllegalArgumentException("Invalid CompareResult: " + this.compareResult);
