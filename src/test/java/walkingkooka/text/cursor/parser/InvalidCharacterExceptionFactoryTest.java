@@ -130,7 +130,7 @@ public final class InvalidCharacterExceptionFactoryTest implements BiFunctionTes
     public void testPositionAndExpectedApply() {
         this.applyAndCheck(
             InvalidCharacterExceptionFactory.POSITION_EXPECTED,
-            new FakeParser() {
+            new FakeParser<>() {
                 @Override
                 public String toString() {
                     return "PARSER123";
@@ -148,7 +148,7 @@ public final class InvalidCharacterExceptionFactoryTest implements BiFunctionTes
     public void testColumnAndLineAndExpectedApply() {
         this.applyAndCheck(
             InvalidCharacterExceptionFactory.COLUMN_AND_LINE_EXPECTED,
-            new FakeParser() {
+            new FakeParser<>() {
                 @Override
                 public String toString() {
                     return "PARSER456";
@@ -178,7 +178,7 @@ public final class InvalidCharacterExceptionFactoryTest implements BiFunctionTes
 
         this.applyAndCheck(
             InvalidCharacterExceptionFactory.COLUMN_AND_LINE_EXPECTED,
-            new FakeParser() {
+            new FakeParser<>() {
                 @Override
                 public String toString() {
                     return "PARSER456";
