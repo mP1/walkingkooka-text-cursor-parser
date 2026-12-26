@@ -20,8 +20,7 @@ package walkingkooka.text.cursor.parser;
 import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.predicate.Predicates;
-import walkingkooka.reflect.ClassTesting;
-import walkingkooka.reflect.JavaVisibility;
+import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 
 import java.math.BigDecimal;
@@ -33,7 +32,8 @@ import java.util.function.Predicate;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public final class ParserTokenTest implements ClassTesting<ParserToken>, TreePrintableTesting {
+public final class ParserTokenTest implements PublicClassTesting<ParserToken>,
+    TreePrintableTesting {
 
     // findFirst........................................................................................................
 
@@ -1791,15 +1791,10 @@ public final class ParserTokenTest implements ClassTesting<ParserToken>, TreePri
         );
     }
 
-    // ClassTesting.....................................................................................................
+    // Class............................................................................................................
 
     @Override
     public Class<ParserToken> type() {
         return ParserToken.class;
-    }
-
-    @Override
-    public JavaVisibility typeVisibility() {
-        return JavaVisibility.PUBLIC;
     }
 }
