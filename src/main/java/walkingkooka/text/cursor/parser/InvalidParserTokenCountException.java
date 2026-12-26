@@ -29,7 +29,7 @@ public class InvalidParserTokenCountException extends IllegalArgumentException {
             throw new InvalidParserTokenCountException(
                 expected,
                 count,
-                CompareResult.EQ
+                CompareResult.NE
             );
         }
     }
@@ -57,20 +57,7 @@ public class InvalidParserTokenCountException extends IllegalArgumentException {
 
     @Override
     public String getMessage() {
-        final String compareResult;
-
-        switch (this.compareResult) {
-            case EQ:
-                compareResult = "expected";
-                break;
-            case LT:
-                compareResult = "<";
-                break;
-            default:
-                throw new IllegalArgumentException("Invalid CompareResult: " + this.compareResult);
-        }
-
-        return "Invalid tokens count " + this.count + " " + compareResult + " " + this.expected;
+        return "Invalid tokens count " + this.count + " " + this.compareResult.symbol() + " " + this.expected;
     }
 
     private final int expected;
