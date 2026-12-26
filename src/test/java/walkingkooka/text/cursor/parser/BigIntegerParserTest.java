@@ -345,7 +345,7 @@ public class BigIntegerParserTest extends NonEmptyParserTestCase<BigIntegerParse
             InvalidCharacterExceptionFactory.POSITION,
             ',', // valueSeparator
             DateTimeContexts.fake(),
-            this.decimalNumberContext()
+            DECIMAL_NUMBER_CONTEXT
         );
     }
 

@@ -707,7 +707,7 @@ public final class BigDecimalParserTest extends NonEmptyParserTestCase<BigDecima
             InvalidCharacterExceptionFactory.POSITION,
             VALUE_SEPARATOR,
             DateTimeContexts.fake(),
-            this.decimalNumberContext()
+            DECIMAL_NUMBER_CONTEXT
         );
     }
 

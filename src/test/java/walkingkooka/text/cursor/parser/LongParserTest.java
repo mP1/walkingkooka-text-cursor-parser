@@ -406,7 +406,7 @@ public class LongParserTest extends NonEmptyParserTestCase<LongParser<ParserCont
             InvalidCharacterExceptionFactory.POSITION,
             ',', // valueSeparator
             DateTimeContexts.fake(),
-            this.decimalNumberContext()
+            DECIMAL_NUMBER_CONTEXT
         );
     }
 
