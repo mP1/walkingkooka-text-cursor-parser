@@ -21,6 +21,8 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 public final class InvalidParserTokenCountExceptionTest implements ThrowableTesting,
     PublicClassTesting<InvalidParserTokenCountException> {
 
@@ -29,6 +31,27 @@ public final class InvalidParserTokenCountExceptionTest implements ThrowableTest
         this.getMessageAndCheck(
             new InvalidParserTokenCountException(12, 34),
             "Invalid tokens count 34 expected 12"
+        );
+    }
+
+    // throwIfInvalid...................................................................................................
+
+    @Test
+    public void testThrowIfInvalidWhenSame() {
+        InvalidParserTokenCountException.throwIfInvalid(
+            12,
+            12
+        );
+    }
+
+    @Test
+    public void testThrowIfInvalidWhenDifferent() {
+        assertThrows(
+            InvalidParserTokenCountException.class,
+            () -> InvalidParserTokenCountException.throwIfInvalid(
+                12,
+                34
+            )
         );
     }
 
