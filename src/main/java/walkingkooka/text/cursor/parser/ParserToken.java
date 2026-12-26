@@ -119,12 +119,10 @@ public interface ParserToken extends CanBeEmpty,
         Objects.requireNonNull(token, "token");
         Objects.requireNonNull(children, "children");
 
-        if (false == children.isEmpty()) {
-            throw new InvalidParserTokenCountException(
-                0,
-                children.size()
-            );
-        }
+        InvalidParserTokenCountException.throwIfInvalid(
+            0,
+            children.size()
+        );
 
         return token;
     }
