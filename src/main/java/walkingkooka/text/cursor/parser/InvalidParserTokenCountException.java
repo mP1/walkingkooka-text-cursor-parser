@@ -31,8 +31,8 @@ public class InvalidParserTokenCountException extends IllegalArgumentException {
         }
     }
 
-    public InvalidParserTokenCountException(final int expected,
-                                            final int count) {
+    InvalidParserTokenCountException(final int expected,
+                                     final int count) {
         super();
 
         this.expected = expected;
