@@ -58,7 +58,7 @@ public interface ParserToken extends CanBeEmpty,
     static List<ParserToken> filterWithoutNoiseAndCheckCount(final List<ParserToken> tokens,
                                                              final int expected) {
         final List<ParserToken> without = filterWithoutNoise(tokens);
-        InvalidParserTokenCountException.throwIfInvalid(
+        InvalidParserTokenCountException.throwIfDifferent(
             expected,
             without.size()
         );
@@ -129,7 +129,7 @@ public interface ParserToken extends CanBeEmpty,
         Objects.requireNonNull(token, "token");
         Objects.requireNonNull(children, "children");
 
-        InvalidParserTokenCountException.throwIfInvalid(
+        InvalidParserTokenCountException.throwIfDifferent(
             0,
             children.size()
         );
