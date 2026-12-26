@@ -17,6 +17,8 @@
 
 package walkingkooka.text.cursor.parser;
 
+import walkingkooka.compare.CompareResult;
+
 public class InvalidParserTokenCountException extends IllegalArgumentException {
 
     private static final long serialVersionUID = 0;
@@ -26,25 +28,40 @@ public class InvalidParserTokenCountException extends IllegalArgumentException {
         if (expected != count) {
             throw new InvalidParserTokenCountException(
                 expected,
-                count
+                count,
+                CompareResult.EQ
             );
         }
     }
 
     InvalidParserTokenCountException(final int expected,
-                                     final int count) {
+                                     final int count,
+                                     final CompareResult compareResult) {
         super();
 
         this.expected = expected;
         this.count = count;
+        this.compareResult = compareResult;
     }
 
     @Override
     public String getMessage() {
-        return "Invalid tokens count " + this.count + " expected " + this.expected;
+        final String compareResult;
+
+        switch (this.compareResult) {
+            case EQ:
+                compareResult = "expected";
+                break;
+            default:
+                throw new IllegalArgumentException("Invalid CompareResult: " + this.compareResult);
+        }
+
+        return "Invalid tokens count " + this.count + " " + compareResult + " " + this.expected;
     }
 
     private final int expected;
 
     private final int count;
+
+    private final CompareResult compareResult;
 }
