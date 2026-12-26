@@ -188,7 +188,7 @@ final class AlternativesParser<C extends ParserContext> extends ParserSetToStrin
         );
     }
 
-    boolean customToString;
+    final boolean customToString;
 
     // TreePrintable....................................................................................................
 
