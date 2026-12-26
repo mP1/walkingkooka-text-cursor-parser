@@ -21,6 +21,7 @@ import org.junit.jupiter.api.Test;
 import walkingkooka.collect.list.Lists;
 import walkingkooka.predicate.Predicates;
 import walkingkooka.reflect.PublicClassTesting;
+import walkingkooka.reflect.ThrowableTesting;
 import walkingkooka.text.printer.TreePrintableTesting;
 
 import java.math.BigDecimal;
@@ -33,6 +34,7 @@ import java.util.function.Predicate;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public final class ParserTokenTest implements PublicClassTesting<ParserToken>,
+    ThrowableTesting,
     TreePrintableTesting {
 
     // findFirst........................................................................................................
@@ -1788,6 +1790,44 @@ public final class ParserTokenTest implements PublicClassTesting<ParserToken>,
         this.checkEquals(
             "Invalid token count 34 expected 12",
             ParserToken.invalidTokenCountMessage(12, 34)
+        );
+    }
+
+    // filterWithoutNoiseAndCheckCount..................................................................................
+
+    @Test
+    public void testFilterWithoutNoiseAndCheckCountWhenSame() {
+        ParserToken.filterWithoutNoiseAndCheckCount(
+            Lists.of(
+                ParserTokens.bigDecimal(
+                    BigDecimal.ZERO,
+                    "0"
+                ),
+                ParserTokens.string(
+                    "Hello",
+                    "Hello"
+                )
+            ),
+            2
+        );
+    }
+
+    @Test
+    public void testFilterWithoutNoiseAndCheckCountWhenDifferent() {
+        this.getMessageAndCheck(
+            assertThrows(
+                InvalidParserTokenCountException.class,
+                () -> ParserToken.filterWithoutNoiseAndCheckCount(
+                    Lists.of(
+                        ParserTokens.bigDecimal(
+                            BigDecimal.ZERO,
+                            "0"
+                        )
+                    ),
+                    2
+                )
+            ),
+            "Invalid tokens count 1 expected 2"
         );
     }
 

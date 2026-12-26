@@ -55,6 +55,16 @@ public interface ParserToken extends CanBeEmpty,
             .collect(Collectors.toList());
     }
 
+    static List<ParserToken> filterWithoutNoiseAndCheckCount(final List<ParserToken> tokens,
+                                                             final int expected) {
+        final List<ParserToken> without = filterWithoutNoise(tokens);
+        InvalidParserTokenCountException.throwIfInvalid(
+            expected,
+            without.size()
+        );
+        return without;
+    }
+
     /**
      * Concatenates the text from all given tokens into a single string.
      */
