@@ -30,8 +30,12 @@ public final class InvalidParserTokenCountExceptionTest implements ThrowableTest
     @Test
     public void testGetMessage() {
         this.getMessageAndCheck(
-            new InvalidParserTokenCountException(12, 34, CompareResult.EQ),
-            "Invalid tokens count 34 expected 12"
+            new InvalidParserTokenCountException(
+                12,
+                34,
+                CompareResult.NE
+            ),
+            "Invalid tokens count 34 != 12"
         );
     }
 

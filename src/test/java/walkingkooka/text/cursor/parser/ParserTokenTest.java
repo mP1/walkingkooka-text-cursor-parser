@@ -1827,7 +1827,7 @@ public final class ParserTokenTest implements PublicClassTesting<ParserToken>,
                     2
                 )
             ),
-            "Invalid tokens count 1 expected 2"
+            "Invalid tokens count 1 != 2"
         );
     }
 
