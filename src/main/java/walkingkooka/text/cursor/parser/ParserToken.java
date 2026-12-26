@@ -120,11 +120,9 @@ public interface ParserToken extends CanBeEmpty,
         Objects.requireNonNull(children, "children");
 
         if (false == children.isEmpty()) {
-            throw new IllegalArgumentException(
-                "Expected zero children for leaf parser token but got " +
-                    children.size() +
-                    " children=" +
-                    children
+            throw new InvalidParserTokenCountException(
+                0,
+                children.size()
             );
         }
 
