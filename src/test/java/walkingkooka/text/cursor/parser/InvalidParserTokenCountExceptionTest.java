@@ -18,6 +18,7 @@
 package walkingkooka.text.cursor.parser;
 
 import org.junit.jupiter.api.Test;
+import walkingkooka.compare.CompareResult;
 import walkingkooka.reflect.PublicClassTesting;
 import walkingkooka.reflect.ThrowableTesting;
 
@@ -29,7 +30,7 @@ public final class InvalidParserTokenCountExceptionTest implements ThrowableTest
     @Test
     public void testGetMessage() {
         this.getMessageAndCheck(
-            new InvalidParserTokenCountException(12, 34),
+            new InvalidParserTokenCountException(12, 34, CompareResult.EQ),
             "Invalid tokens count 34 expected 12"
         );
     }
