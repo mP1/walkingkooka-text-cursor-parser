@@ -19,6 +19,7 @@ package walkingkooka.text.cursor.parser;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.DisabledIfSystemProperty;
 import walkingkooka.Cast;
+import walkingkooka.datetime.DateTimeContextTesting;
 import walkingkooka.datetime.DateTimeContexts;
 import walkingkooka.math.DecimalNumberContext;
 import walkingkooka.math.DecimalNumberContexts;
@@ -30,7 +31,8 @@ import java.math.MathContext;
 import java.util.Locale;
 
 strictfp
-public final class DoubleParserTest extends NonEmptyParserTestCase<DoubleParser<ParserContext>, DoubleParserToken> {
+public final class DoubleParserTest extends NonEmptyParserTestCase<DoubleParser<ParserContext>, DoubleParserToken>
+    implements DateTimeContextTesting {
 
     private final static char VALUE_SEPARATOR = ',';
 
@@ -833,7 +835,7 @@ public final class DoubleParserTest extends NonEmptyParserTestCase<DoubleParser<
             false, // canNumbersHaveGroupSeparator,
             InvalidCharacterExceptionFactory.POSITION,
             VALUE_SEPARATOR,
-            this.dateTimeContext(),
+            DATE_TIME_CONTEXT,
             DECIMAL_NUMBER_CONTEXT
         );
     }
